@@ -63,4 +63,4 @@ if(clues>=3&&camera.position.distanceTo(new THREE.Vector3(4,0,-2))<2.5){if(!dial
 }
 renderer.render(scene,camera)}
 animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.35))});
-setTimeout(()=>$('loading').style.display='none',900);
+window.dispatchEvent(new Event('tls:ready'));
