@@ -13,6 +13,21 @@
 <div id="dialog"><div class="panel"><div id="speaker">MAYA</div><div id="dialogText"></div><button class="primary" id="continue">Continue</button></div></div>
 <div id="ending"><div class="panel"><div class="eyebrow">Chapter I · To be continued</div><h1 style="font-size:42px">THE OTHER<br>CAMPSITE</h1><div class="subtitle" id="endingText">You found the photograph. But someone was standing behind you.</div><button class="primary" id="restart">Play again</button><div class="small">YOUR PROGRESS IS SAVED ON THIS DEVICE</div></div></div>
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
 </script>
-<script type="module" src="./src/game.js"></script></body></html>
+<script>
+(function(){
+ const overlay=document.getElementById('loading');
+ let ready=false;
+ window.addEventListener('tls:ready',function(){ready=true;overlay.style.display='none';},{once:true});
+ window.setTimeout(function(){if(!ready){overlay.innerHTML='<div class="load-error"><strong>GAME GAGAL DIMUAT</strong><p>Modul game belum berhasil dijalankan. Periksa koneksi internet lalu muat ulang.</p><button onclick="location.reload()">COBA LAGI</button></div>'; }},18000);
+})();
+</script>
+<script type="module">
+ import('./src/game.js').catch(function(error){
+  const overlay=document.getElementById('loading');
+  overlay.innerHTML='<div class="load-error"><strong>GAME GAGAL DIMUAT</strong><p></p><button onclick="location.reload()">COBA LAGI</button></div>';
+  overlay.querySelector('p').textContent=(error && error.message ? error.message : String(error))+' — Periksa koneksi internet / CDN.';
+  console.error('THE LAST SUMMER boot error:',error);
+ });
+</script></body></html>
