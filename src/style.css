@@ -27,3 +27,5 @@ button.primary{margin-top:28px;border:1px solid #9cae94;background:#c7d0b9;color
 #continue{margin-top:8px}
 #loading{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#080d0b;font:10px system-ui;letter-spacing:.25em;color:#b7c1b0}
 @media(hover:hover) and (pointer:fine){#controls{display:none!important}}
+
+.load-error{width:min(88vw,420px);text-align:center;padding:26px;color:#e8e6dc;font:13px/1.6 system-ui;letter-spacing:normal}.load-error strong{letter-spacing:.18em;font-size:12px}.load-error p{overflow-wrap:anywhere;color:#bac2b5;margin:14px 0}.load-error button{border:1px solid #9cae94;background:#c7d0b9;color:#111a13;padding:12px 20px;font:11px system-ui;letter-spacing:.12em}
